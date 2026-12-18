@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#1a1410">
+  <title>오목 · 1대1 대국</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23d29c52'/%3E%3Ccircle cx='12' cy='13' r='7' fill='%23111'/%3E%3Ccircle cx='21' cy='20' r='7' fill='%23f4f1ea'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <section class="card player" id="cardMe" data-area="me">
+      <div class="player-head">
+        <span class="stone-icon" aria-hidden="true"></span>
+        <div class="player-text">
+          <div class="player-name"></div>
+          <div class="player-sub"></div>
+        </div>
+        <div class="player-score">0</div>
+      </div>
+      <div class="timer"><div class="timer-fill"></div><span class="timer-num"></span></div>
+    </section>
+
+    <section class="card player" id="cardOpp" data-area="opp">
+      <div class="player-head">
+        <span class="stone-icon" aria-hidden="true"></span>
+        <div class="player-text">
+          <div class="player-name"></div>
+          <div class="player-sub"></div>
+        </div>
+        <div class="player-score">0</div>
+      </div>
+      <div class="timer"><div class="timer-fill"></div><span class="timer-num"></span></div>
+    </section>
+
+    <div id="status" data-area="status" role="status" aria-live="polite">연결하는 중…</div>
+
+    <main id="boardWrap" data-area="board">
+      <canvas id="board" aria-label="오목판" tabindex="0"></canvas>
+
+      <div class="overlay" id="waitOverlay" hidden>
+        <div class="panel">
+          <h2>상대를 기다리는 중</h2>
+          <p>같은 와이파이에 연결된 PC나 휴대폰 브라우저에서<br>아래 주소로 들어오면 바로 대국이 시작돼요.</p>
+          <div id="lanList"></div>
+          <p class="fine">접속이 안 되면 방화벽 허용 창에서 ‘허용’을 눌렀는지 확인하세요.</p>
+        </div>
+      </div>
+
+      <div class="overlay" id="fullOverlay" hidden>
+        <div class="panel">
+          <h2>방이 가득 찼어요</h2>
+          <p>이미 두 사람이 대국 중입니다.<br>한 사람이 나가면 자동으로 다시 시도해요.</p>
+        </div>
+      </div>
+
+      <div class="result" id="resultPanel" hidden>
+        <div class="result-title" id="resultTitle"></div>
+        <div class="result-reason" id="resultReason"></div>
+        <div class="result-actions">
+          <button id="btnRematch" class="primary">한 판 더 (흑백 교대)</button>
+        </div>
+        <div class="result-note" id="resultNote"></div>
+      </div>
+    </main>
+
+    <section class="controls" data-area="ctrl">
+      <label class="name-field">
+        <span>내 이름</span>
+        <input id="nameInput" maxlength="12" placeholder="이름 입력" autocomplete="off">
+      </label>
+      <div class="buttons">
+        <button id="btnResign">기권</button>
+        <button id="btnMute" aria-pressed="false">소리 켬</button>
+      </div>
+      <p class="hint" id="hint"></p>
+    </section>
+  </div>
+
+  <script src="render.js"></script>
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

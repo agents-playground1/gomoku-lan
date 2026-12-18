@@ -1,0 +1,14 @@
+{
+  "name": "gomoku-lan",
+  "version": "1.0.0",
+  "private": true,
+  "description": "같은 와이파이에서 1대1로 두는 오목 (외부 패키지 없음)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
